@@ -6,12 +6,31 @@
 //
 
 import SwiftUI
+import ServiceManagement
 
 @main
 struct MysticStateApp: App {
+
+    private let menuBar = MenuBarController()
+
+    init() {
+        enableLaunchAtLogin()
+        AppController.shared.start()
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            EmptyView()
+        }
+    }
+
+    private func enableLaunchAtLogin() {
+        do {
+            try SMAppService.mainApp.register()
+        } catch {
+            print("❌ Launch-at-login failed:", error)
         }
     }
 }
+
+
